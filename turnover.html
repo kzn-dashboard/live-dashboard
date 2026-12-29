@@ -52,6 +52,15 @@ tr.grand td{border-top:2px solid var(--acc);font-weight:800;background:var(--sur
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .note{border-left:3px solid var(--usd);background:var(--surface);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--text);line-height:1.55;animation:fadeup .5s ease-out both}
 .note.w{border-color:var(--red)}
+/* turnover bars */
+.trow{display:grid;grid-template-columns:190px 1fr 108px;gap:8px;align-items:center;padding:3px 0}
+.trow .nm{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tracks{display:flex;flex-direction:column;gap:2px}
+.trow .track{background:var(--surface2);border-radius:4px;height:13px;position:relative}
+.trow .seg{height:100%;border-radius:4px 3px 3px 4px;animation:groww .9s ease-out both;animation-delay:var(--d,0s);position:relative;min-width:7px}
+.trow .pin{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;opacity:0;animation:fadeup .4s ease-out .8s both}
+.trow .seg.pinout .pin{right:auto;left:calc(100% + 5px);color:var(--text)}
+@media(max-width:640px){.trow{grid-template-columns:104px 1fr 84px}}
 footer{margin-top:26px;color:var(--muted);font-size:11px;line-height:1.7}
 b.num{font-variant-numeric:tabular-nums}
 @media(max-width:640px){.hbar{grid-template-columns:110px 1fr 110px}.chart{gap:3px}}
@@ -66,6 +75,10 @@ b.num{font-variant-numeric:tabular-nums}
 </div>
 <script>
 const D={"years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "companies": {"eca": {"hires": {"2018": 4, "2019": 5, "2020": 2, "2021": 3, "2022": 8, "2023": 9, "2024": 20, "2025": 22, "2026": 17}, "tenure": {"<1": 18, "1-2": 22, "2-5": 36, "5+": 14}, "avg": 2.8, "median": 2.3, "n": 90}, "neo": {"hires": {"2018": 0, "2019": 0, "2020": 0, "2021": 2, "2022": 3, "2023": 5, "2024": 8, "2025": 9, "2026": 2}, "tenure": {"<1": 3, "1-2": 8, "2-5": 16, "5+": 2}, "avg": 2.6, "median": 2.7, "n": 29}, "sol": {"hires": {"2018": 0, "2019": 4, "2020": 1, "2021": 1, "2022": 21, "2023": 16, "2024": 11, "2025": 20, "2026": 18}, "tenure": {"<1": 19, "1-2": 19, "2-5": 48, "5+": 6}, "avg": 2.7, "median": 2.7, "n": 92}}, "uniq": {"hires": {"2018": 4, "2019": 9, "2020": 3, "2021": 4, "2022": 29, "2023": 24, "2024": 31, "2025": 45, "2026": 30}, "tenure": {"<1": 32, "1-2": 44, "2-5": 83, "5+": 20}, "avg": 2.8, "median": 2.4, "n": 179}, "kpMonths": [10672761, 9554264, 9456043, 11291975, 9946164, 10144763, 11158110, 10377150, 10196439, 10854409, 10290189, 12803435], "neoMonths": [8294889, 7249028, 7626500, 9782262, 7206231, 7808254, 8868103, 7885437, 6291809, 5819508, 7789503, 10537973], "solMonths": [16677096, 13877636, 16223931, 16309859, 15113914, 14043966, 15503296, 15791638, 14717573, 14457965, 15909779, 19457839], "kpTot": 126745704, "neoTot": 95159496, "solTot": 188084491, "plTot": 409989691, "rev": [75509320, 84421370, 123424431, 88568909, 125764202, 143337245, 100212661, 156441057, 102088855, 113896558, 106282357, 111358895], "plc": [35644746, 30680928, 33306474, 37384096, 32266309, 31996983, 35529510, 34054225, 31205820, 31131883, 33989471, 42799246], "pct": ["%47,2", "%36,3", "%27,0", "%42,2", "%25,7", "%22,3", "%35,5", "%21,8", "%30,6", "%27,3", "%32,0", "%38,4"], "dept": {"eca": [["Engeneering", 15, 13, 2, 2186840], ["Kat Hizmetleri", 24, 11, 13, 2005412], ["Ön Büro", 18, 6, 12, 1729227], ["Kat Hizmetleri (NEO)", 17, 10, 7, 1133741], ["SPA", 9, 7, 2, 1018916], ["Satış & Pazarlama (NEO)", 7, 6, 1, 942369], ["İdari İşler", 5, 5, 0, 906720], ["Satış & Pazarlama", 5, 5, 0, 905920], ["Çamaşırhane", 10, 4, 6, 653326], ["Muhasebe", 5, 5, 0, 589186], ["Ön Büro (NEO)", 5, 4, 1, 525668], ["Sürdürülebilirlik (NEO)", 3, 3, 0, 439771], ["İnsan Kaynakları", 3, 3, 0, 337157], ["Bilgi Teknolojileri", 2, 2, 0, 249700], ["Depo", 3, 3, 0, 111893]], "neo": [["A&G (İdari)", 4, 4, 0, 902968], ["Kat Hizmetleri", 10, 8, 2, 615795], ["S&M", 1, 1, 0, 406009], ["Ön Büro", 2, 2, 0, 374606], ["Engeneering", 2, 2, 0, 285794], ["Muhasebe", 4, 4, 0, 184136], ["Sürdürülebilirlik", 1, 1, 0, 139187], ["Depo", 2, 2, 0, 86297], ["İnsan Kaynakları", 3, 3, 0, 79471]], "sol": [["Mutfak", 32, 27, 5, 4748004], ["F&B", 44, 15, 29, 3402941], ["Stewarding", 17, 9, 8, 1812046], ["Sakura", 15, 12, 3, 1619374], ["Merkez Ofis", 5, 5, 0, 855535], ["Muhasebe", 6, 6, 0, 498283], ["Depo", 5, 4, 1, 358090], ["Bilgi Teknolojileri", 2, 2, 0, 270264], ["Engeneering", 4, 4, 0, 232865], ["İnsan Kaynakları", 3, 3, 0, 99768]]}, "head": {"eca": {"hc": 131, "k": 87, "g": 44, "cost": 13735848, "per": 104854, "bank": 8640539, "prem": 1395194, "tax": 3700115}, "neo": {"hc": 29, "k": 27, "g": 2, "cost": 3074264, "per": 106009, "bank": 1225242, "prem": 1012591, "tax": 836430}, "sol": {"hc": 133, "k": 87, "g": 46, "cost": 13897171, "per": 104490, "bank": 8439490, "prem": 1720626, "tax": 3737054}}};
+const TUR={"period": {"tr": "Ocak–Aralık 2026", "en": "Jan–Dec 2026", "ru": "Январь–Декабрь 2026"}, "companies": {"neo": {"ex": 11, "hi": 7, "tot": 62, "perm": 52, "ctr": 10, "ext": 16}, "sol": {"ex": 31, "hi": 31, "tot": 144, "perm": 95, "ctr": 49, "ext": 12}, "eca": {"ex": 22, "hi": 45, "tot": 131, "perm": 89, "ctr": 42, "ext": 10}}, "depts": {"neo": [["adg", 3, 2, 5, 107.95], ["acc", 0, 0, 6, null], ["eng", 0, 0, 6, null], ["hk", 4, 2, 19, 35.06], ["it", 0, 2, 2, null], ["hr", 0, 0, 3, null], ["sm", 0, 0, 8, null], ["sust", 0, 0, 3, null], ["wh", 2, 1, 3, 101.12], ["fo", 2, 0, 7, 28.04]], "sol": [["ho", 3, 2, 5, 95.11], ["acc", 0, 1, 7, null], ["eng", 0, 4, 5, null], ["kitchen", 7, 3, 40, 24.64], ["it", 0, 2, 2, null], ["stew", 6, 4, 17, 56.89], ["hr", 0, 0, 3, null], ["fnb", 6, 11, 47, 41.89], ["sakura", 5, 2, 13, 38.12], ["wh", 4, 2, 5, 207.27]], "eca": [["adg", 3, 2, 5, 112.86], ["acc", 0, 0, 6, null], ["eng", 2, 2, 16, 17.19], ["hk", 9, 15, 39, null], ["it", 0, 2, 2, null], ["hr", 0, 0, 3, null], ["sm", 0, 6, 13, null], ["sust", 0, 3, 3, null], ["laundry", 2, 3, 9, 78.3], ["wh", 2, 1, 3, 120.34], ["fo", 3, 10, 23, null], ["spa", 1, 1, 9, 14.3]]}};
+const DEPT2={"adg": {"tr": "İdari İşler / A&G", "en": "Administration / A&G", "ru": "Администрация / A&G"}, "acc": {"tr": "Muhasebe / Accounting", "en": "Accounting", "ru": "Бухгалтерия"}, "eng": {"tr": "Mühendislik / Engeneering", "en": "Engineering", "ru": "Инженерная служба"}, "hk": {"tr": "Kat Hizmetleri / Housekeeping", "en": "Housekeeping", "ru": "Гостиничное хозяйство"}, "it": {"tr": "Bilgi Teknolojileri / IT", "en": "IT", "ru": "ИТ-отдел"}, "hr": {"tr": "İnsan Kaynakları / HR", "en": "HR", "ru": "Отдел персонала"}, "sm": {"tr": "Satış & Pazarlama / S&M", "en": "Sales & Marketing", "ru": "Продажи и маркетинг"}, "sust": {"tr": "Sürdürülebilirlik", "en": "Sustainability", "ru": "Устойчивое развитие"}, "wh": {"tr": "Depo / Warehouse", "en": "Warehouse", "ru": "Склад"}, "fo": {"tr": "Ön Büro / Front Office", "en": "Front Office", "ru": "Приём и размещение"}, "ho": {"tr": "Merkez Ofis / Head Office", "en": "Head Office", "ru": "Центральный офис"}, "kitchen": {"tr": "Mutfak", "en": "Kitchen", "ru": "Кухня"}, "stew": {"tr": "Stewarding", "en": "Stewarding", "ru": "Стеардинг"}, "fnb": {"tr": "F&B", "en": "F&B", "ru": "F&B"}, "sakura": {"tr": "Sakura", "en": "Sakura", "ru": "Sakura"}, "laundry": {"tr": "Çamaşırhane / Laundry", "en": "Laundry", "ru": "Прачечная"}, "spa": {"tr": "Spa", "en": "Spa", "ru": "СПА"}};
+const CANON={"Engeneering": "eng", "Kat Hizmetleri": "hk", "Kat Hizmetleri (NEO)": "hk", "Ön Büro": "fo", "Ön Büro (NEO)": "fo", "SPA": "spa", "Satış & Pazarlama": "sm", "Satış & Pazarlama (NEO)": "sm", "İdari İşler": "adg", "Çamaşırhane": "laundry", "Muhasebe": "acc", "Sürdürülebilirlik (NEO)": "sust", "Sürdürülebilirlik": "sust", "İnsan Kaynakları": "hr", "Bilgi Teknolojileri": "it", "Depo": "wh", "A&G (İdari)": "adg", "S&M": "sm", "Mutfak": "kitchen", "F&B": "fnb", "Stewarding": "stew", "Sakura": "sakura", "Merkez Ofis": "ho"};
+const TURON={"tr": {"title": "Devir Oranı — İşe Giriş / İşten Çıkış 2026", "company": "Şirket", "exits": "Çıkış (Уволено)", "hires": "Giriş (Принято)", "head": "Kadro (dönem sonu)", "outPct": "Çıkış %", "inPct": "Giriş %", "hin": "İşe Giriş", "hout": "İşten Çıkış", "unit": "kişi", "kpi": "Devir 2026 (1C)", "kpiS": "64 çıkış · 83 giriş · 337 kişi", "note": "Yüzdeler departmanın dönem sonu kadrosuna göredir; 1C koefisyanı satırda gösterilir. Aynı departmanlar birleştirildi — her departman tek satırda.", "neoNote": "Not: NEO rapor dönemi 01.01–26.10.2026; diğer şirketler Ocak–Aralık 2026."}, "en": {"title": "Turnover — Hires / Exits 2026", "company": "Company", "exits": "Exits", "hires": "Hires", "head": "Headcount (end of period)", "outPct": "Exit %", "inPct": "Hire %", "hin": "Hires", "hout": "Exits", "unit": "people", "kpi": "Turnover 2026 (1C)", "kpiS": "64 exits · 83 hires · 337 people", "note": "Percentages are relative to the department’s end-of-period headcount; the 1C coefficient is shown per row. Same-named departments merged — one row per department.", "neoNote": "Note: NEO report period 01.01–26.10.2026; others Jan–Dec 2026."}, "ru": {"title": "Текучесть — Найм / Увольнения 2026", "company": "Компания", "exits": "Уволено", "hires": "Принято", "head": "Штат (конец периода)", "outPct": "Уволено %", "inPct": "Принято %", "hin": "Найм", "hout": "Увольнения", "unit": "чел.", "kpi": "Текучесть 2026 (1C)", "kpiS": "64 уволено · 83 принято · 337 чел.", "note": "Проценты — к численности отдела на конец периода; коэффициент 1C указан в строке. Одноимённые отделы объединены — каждый отдел одной строкой.", "neoNote": "Примечание: отчёт NEO за 01.01–26.10.2026; остальные — январь–декабрь 2026."}};
 const M={tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ru:['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек']};
 const YEARS=D.years;
 const CO=[
@@ -130,11 +143,47 @@ function hbarT(rows){const tot=rows.reduce((a,x)=>a+x.c,0)||1;
  return rows.map((r,i)=>{const w=Math.max(1.5,r.c/tot*100);
  return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="segk" style="width:${w.toFixed(1)}%;--d:${(i*0.06).toFixed(2)}s"></div></div><div class="val"><b class="num">${r.c}</b> · ${pct(r.c/tot*100)}</div></div>`}).join('')}
 function kpi(l,v,s,cls,id){return `<div class="kpi ${cls||''}"><div class="l">${l}</div><div class="v"${id?` id="${id}"`:''}>${v}</div><div class="s">${s||''}</div></div>`}
-function deptRows(cid){return D.dept[cid].map(r=>({nm:DEPTNAME[r[0]]?L(DEPTNAME[r[0]]):r[0],c:r[1],k:r[2],g:r[3],cost:r[4]}))}
+function deptRows(cid){
+ if(cid!=='cons'){const m={};const order=[];
+  D.dept[cid].forEach(r=>{const id=CANON[r[0]]||r[0];
+   if(!m[id]){m[id]={nm:L(DEPT2[id]),c:0,k:0,g:0,cost:0};order.push(id)}
+   m[id].c+=r[1];m[id].k+=r[2];m[id].g+=r[3];m[id].cost+=r[4]});
+  return order.map(id=>m[id])}
+ const m={};const order=[];
+ ['eca','neo','sol'].forEach(c=>D.dept[c].forEach(r=>{const id=CANON[r[0]]||r[0];
+  if(!m[id]){m[id]={nm:L(DEPT2[id]),c:0,k:0,g:0,cost:0};order.push(id)}
+  m[id].c+=r[1];m[id].k+=r[2];m[id].g+=r[3];m[id].cost+=r[4]}));
+ return order.map(id=>m[id])}
 function monthlySeries(ids){const map={eca:D.kpMonths,neo:D.neoMonths,sol:D.solMonths};const col={eca:'#b8860b',neo:'#1a8a5c',sol:'#fbbf24'};const nm={eca:'ECA STROY (KP)',neo:'NEO',sol:'Solimeks'};
  return ids.map(id=>({label:nm[id],color:col[id],v:map[id]}))}
 function hireSeries(ids){const map={eca:D.companies.eca.hires,neo:D.companies.neo.hires,sol:D.companies.sol.hires};const col={eca:'#b8860b',neo:'#1a8a5c',sol:'#fbbf24'};const nm={eca:'ECA STROY (KP)',neo:'NEO',sol:'Solimeks'};
  return ids.map(id=>({label:nm[id],color:col[id],v:YEARS.map(y=>map[id][y]||0)}))}
+function turAgg(cid){
+ if(cid==='cons'){const m={};const order=[];
+  ['eca','neo','sol'].forEach(c=>TUR.depts[c].forEach(r=>{const id=r[0];if(!m[id]){m[id]={id:id,ex:0,hi:0,tot:0,coef:null};order.push(id)}m[id].ex+=r[1];m[id].hi+=r[2];m[id].tot+=r[3]}));
+  return order.map(id=>m[id])}
+ return TUR.depts[cid].map(r=>({id:r[0],ex:r[1],hi:r[2],tot:r[3],coef:r[4]}))}
+function turSection(cid){
+ const H=TURON[LANG];const rows=turAgg(cid);
+ const maxP=Math.max(...rows.flatMap(r=>[r.hi/r.tot*100,r.ex/r.tot*100]));
+ let s=`<h2>${H.title} <small>1C · ${TUR.period[LANG]}</small></h2>`;
+ if(cid==='neo')s+=`<div class="note" style="margin-bottom:8px">${H.neoNote}</div>`;
+ if(cid==='cons'){
+  s+=`<div class="card"><div style="overflow-x:auto"><table><tr><th class="l">${H.company}</th><th>${H.exits}</th><th>${H.hires}</th><th>${H.head}</th><th>${H.outPct}</th><th>${H.inPct}</th></tr>`;
+  [['eca','ECA STROY (KP)'],['neo','NEO'],['sol','Solimeks']].forEach(c=>{const x=TUR.companies[c[0]];s+=`<tr><td class="l">${c[1]}</td><td>${x.ex}</td><td>${x.hi}</td><td>${x.tot}</td><td>${pct(x.ex/x.tot*100)}</td><td>${pct(x.hi/x.tot*100)}</td></tr>`});
+  s+=`<tr class="grand"><td class="l">${t('yTotal')}</td><td>64</td><td>83</td><td>337</td><td>${pct(19.0)}</td><td>${pct(24.6)}</td></tr></table></div></div>`}
+ s+=`<div class="card">`+rows.map(r=>{
+  const pi=r.hi/r.tot*100,po=r.ex/r.tot*100;
+  const wi=Math.max(1.5,pi/maxP*96),wo=Math.max(1.5,po/maxP*96);
+  const coef=r.coef?' · 1C: '+Number(r.coef).toFixed(1).replace('.',dec()?'.':','):'';
+  const tip=`title="${L(DEPT2[r.id])}: ${H.hin} ${r.hi} (${pct(pi)}) · ${H.hout} ${r.ex} (${pct(po)}) · ${r.tot} ${H.unit}${coef}"`;
+  return `<div class="trow"${tip}><div class="nm">${L(DEPT2[r.id])}</div><div class="tracks"><div class="track"><div class="seg${wi>=34?'':' pinout'}" style="width:${wi.toFixed(1)}%;background:var(--green)"><span class="pin">${pct(pi)}</span></div></div><div class="track"><div class="seg${wo>=34?'':' pinout'}" style="width:${wo.toFixed(1)}%;background:var(--red)"><span class="pin">${pct(po)}</span></div></div></div><div class="val"><span style="color:var(--green);font-weight:800">↑${r.hi}</span> <span style="color:var(--red);font-weight:800">↓${r.ex}</span> · ${r.tot}</div></div>`}).join('')+
+  `<div class="legend"><span><i style="background:var(--green)"></i>${H.hin}</span><span><i style="background:var(--red)"></i>${H.hout}</span></div>`+
+  `<div class="note" style="margin-top:8px">${H.note}</div></div>`;
+ return s}
+function turKpi(){
+ const H=TURON[LANG];
+ return `<div class="kpi blue"><div class="l">${H.kpi}</div><div class="v"><span style="color:var(--red)">↓64</span> · <span style="color:var(--green)">↑83</span></div><div class="s">${H.kpiS}</div></div>`}
 function view(id){const v=document.getElementById('view');const decF=()=>dec();
  if(id==='cons'){
   const stTot=13735848+3074264+13897171;const U=D.uniq;
@@ -145,7 +194,7 @@ function view(id){const v=document.getElementById('view');const decF=()=>dec();
    kpi(t('perPerson'),mn(Math.round(stTot/293)),'','green')+
    kpi(t('hires26'),'37','ECA 17 · NEO 2 · SOL 18','blue')+
    kpi(t('medianTen'),fmtNum(U.median)+' '+t('year'),`${t('avgTen')}: ${fmtNum(U.avg)} ${t('year')}`,'gold')+
-   kpi(t('staffRev'),pct(30.8),t('target'),'red')+
+   kpi(t('staffRev'),pct(30.8),t('target'),'red')+turKpi()+
    `</div>`+
    `<h2>${t('costDyn')} <small>₽ / MSK</small></h2><div class="card">${bars(monthlySeries(['eca','neo','sol']),M[LANG],mn,shortM)}`+
    `<div style="overflow-x:auto;margin-top:12px"><table><tr><th class="l">${LANG==='ru'?'Месяц':'Ay / Month'}</th><th>ECA (KP)</th><th>NEO</th><th>SOL</th><th>${t('yTotal')}</th><th>${t('share')}</th></tr>`+
@@ -153,8 +202,8 @@ function view(id){const v=document.getElementById('view');const decF=()=>dec();
    `<tr class="grand"><td class="l">${t('yTotal')}</td><td>${mn(D.kpTot)}</td><td>${mn(D.neoTot)}</td><td>${mn(D.solTot)}</td><td>${mn(D.plTot)}</td><td>${pct(30.8)}</td></tr></table></div></div>`+
    `<h2>${t('hiresTrend')} <small>2018–2026</small></h2><div class="card">${bars(hireSeries(['eca','neo','sol']),YEARS.map(String),v=>String(v),v=>String(Math.round(v)))}<div class="note" style="margin-top:10px">${t('hiresAll')}</div></div>`+
    `<h2>${t('tenureDist')}</h2><div class="card">${hbarT([{nm:t('tenure')+' <1',c:U.tenure['<1']},{nm:'1–2 '+t('year'),c:U.tenure['1-2']},{nm:'2–5',c:U.tenure['2-5']},{nm:'5+',c:U.tenure['5+']}])}<div class="legend"><span>${t('medianTen')}: <b class="num">${fmtNum(U.median)}</b> ${t('year')}</span><span>${t('avgTen')}: <b class="num">${fmtNum(U.avg)}</b> ${t('year')}</span></div></div>`+
-   `<h2>${t('deptHead')}</h2><div class="card">${hbars([...deptRows('eca'),...deptRows('neo'),...deptRows('sol')].sort((a,b)=>b.cost-a.cost),293)}</div>`+
-   `<h2>${t('move')}</h2><div class="note">${t('transfer')}</div><div class="note w" style="margin-top:8px">${t('exitNote')}</div>`;
+   `<h2>${t('deptHead')}</h2><div class="card">${hbars(deptRows('cons').sort((a,b)=>b.cost-a.cost),293)}</div>`+
+   `<h2>${t('move')}</h2><div class="note">${t('transfer')}</div>`+turSection('cons')+``;
   countUp(document.getElementById('c1'),293);
  } else {
   const h=D.head[id];const mm={eca:D.kpMonths,neo:D.neoMonths,sol:D.solMonths}[id];const tot12={eca:D.kpTot,neo:D.neoTot,sol:D.solTot}[id];
@@ -170,7 +219,7 @@ function view(id){const v=document.getElementById('view');const decF=()=>dec();
    `<h2>${t('monthly')} <small>${L(cn)}</small></h2><div class="card">${bars(monthlySeries([id]),M[LANG],mn,shortM)}<div class="legend"><span>${t('yTotal')}: <b class="num">${mn(tot12)}</b></span></div></div>`+
    `<h2>${t('deptHead')}</h2><div class="card">${hbars(deptRows(id).sort((a,b)=>b.c-a.c),h.hc)}</div>`+
    `<h2>${t('tenureDist')}</h2><div class="card">${hbarT([{nm:t('tenure')+' <1',c:c.tenure['<1']},{nm:'1–2 '+t('year'),c:c.tenure['1-2']},{nm:'2–5',c:c.tenure['2-5']},{nm:'5+',c:c.tenure['5+']}])}<div class="legend"><span>${t('medianTen')}: <b class="num">${fmtNum(c.median)}</b> ${t('year')}</span><span>${t('avgTen')}: <b class="num">${fmtNum(c.avg)}</b> ${t('year')}</span></div></div>`+
-   `<h2>${t('hiresTrend')} <small>2018–2026</small></h2><div class="card">${bars(hireSeries([id]),YEARS.map(String),v=>String(v),v=>String(Math.round(v)))}</div>`+
+   `<h2>${t('hiresTrend')} <small>2018–2026</small></h2><div class="card">${bars(hireSeries([id]),YEARS.map(String),v=>String(v),v=>String(Math.round(v)))}</div>`+turSection(id)+
    (id==='neo'?`<h2>${t('move')}</h2><div class="note">${t('transfer')}</div>`:'');
  }}
 function render(){
