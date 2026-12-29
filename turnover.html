@@ -57,7 +57,10 @@ tr.grand td{border-top:2px solid var(--acc);font-weight:800;background:var(--sur
 .trow{display:grid;grid-template-columns:190px 1fr 108px;gap:8px;align-items:center;padding:3px 0}
 .trow .nm{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tracks{display:flex;flex-direction:column;gap:2px}
-.trow .track{background:var(--surface2);border-radius:4px;height:13px;position:relative}
+.trow .track{background:var(--surface2);border-radius:4px;height:15px;position:relative;display:flex;gap:2px}
+.trow .seg:first-child{border-radius:4px 2px 2px 4px}
+.trow .seg:last-child{border-radius:2px 4px 4px 2px}
+.trow .seg:only-child{border-radius:4px}
 .trow .seg{height:100%;border-radius:4px 3px 3px 4px;animation:groww .9s ease-out both;animation-delay:var(--d,0s);position:relative;min-width:7px}
 .trow .seg{transform-origin:left}
 .pin{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;opacity:0;animation:fadeup .4s ease-out .8s both}
@@ -175,12 +178,16 @@ function turSection(cid){
   s+=`<div class="card"><div style="overflow-x:auto"><table><tr><th class="l">${H.company}</th><th>${H.exits}</th><th>${H.hires}</th><th>${H.head}</th><th>${H.outPct}</th><th>${H.inPct}</th></tr>`;
   [['eca','ECA STROY (KP)'],['neo','NEO'],['sol','Solimeks']].forEach(c=>{const x=TUR.companies[c[0]];s+=`<tr><td class="l">${c[1]}</td><td>${x.ex}</td><td>${x.hi}</td><td>${x.tot}</td><td>${pct(x.ex/x.tot*100)}</td><td>${pct(x.hi/x.tot*100)}</td></tr>`});
   s+=`<tr class="grand"><td class="l">${t('yTotal')}</td><td>64</td><td>83</td><td>337</td><td>${pct(19.0)}</td><td>${pct(24.6)}</td></tr></table></div></div>`}
+ rows.sort((a,b)=>(b.ex/b.tot)-(a.ex/a.tot)||((b.hi/b.tot)-(a.hi/a.tot)));
+ const maxT=Math.max(...rows.map(r=>(r.hi+r.ex)/r.tot*100));
+ const KK=96/maxT;
  s+=`<div class="card">`+rows.map(r=>{
   const pi=r.hi/r.tot*100,po=r.ex/r.tot*100;
-  const wi=Math.max(1.5,pi/maxP*96),wo=Math.max(1.5,po/maxP*96);
+  const wg=pi*KK,wr=po*KK;
   const coef=r.coef?' · 1C: '+Number(r.coef).toFixed(1).replace('.',dec()?'.':','):'';
   const tip=`title="${L(DEPT2[r.id])}: ${H.hin} ${r.hi} (${pct(pi)}) · ${H.hout} ${r.ex} (${pct(po)}) · ${r.tot} ${H.unit}${coef}"`;
-  return `<div class="trow"${tip}><div class="nm">${L(DEPT2[r.id])}</div><div class="tracks"><div class="track"><div class="seg${wi>=34?'':' pinout'}" style="width:${wi.toFixed(1)}%;background:var(--green)"><span class="pin">${pct(pi)}</span></div></div><div class="track"><div class="seg${wo>=34?'':' pinout'}" style="width:${wo.toFixed(1)}%;background:var(--red)"><span class="pin">${pct(po)}</span></div></div></div><div class="val"><span style="color:var(--green);font-weight:800">↑${r.hi}</span> <span style="color:var(--red);font-weight:800">↓${r.ex}</span> · ${r.tot}</div></div>`}).join('')+
+  const seg=(w,c,lab)=>w<0.3?'':`<div class="seg${w>=3?'':' pinout'}" style="width:${w.toFixed(1)}%;background:${c}"><span class="pin">${lab}</span></div>`;
+  return `<div class="trow"${tip}><div class="nm">${L(DEPT2[r.id])}</div><div class="tracks"><div class="track">${seg(wg,'var(--green)',pct(pi))}${seg(wr,'var(--red)',pct(po))}</div></div><div class="val"><span style="color:var(--green);font-weight:800">↑${r.hi}</span> <span style="color:var(--red);font-weight:800">↓${r.ex}</span> · ${r.tot}</div></div>`}).join('')+
   `<div class="legend"><span><i style="background:var(--green)"></i>${H.hin}</span><span><i style="background:var(--red)"></i>${H.hout}</span></div>`+
   `<div class="note" style="margin-top:8px">${H.note}</div></div>`;
  return s}
