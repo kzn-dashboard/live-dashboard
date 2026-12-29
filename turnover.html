@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personel Turnover — Kazan Palace · NEO · Solimeks</title>
+<style>
+:root{--bg:#f6f1e6;--surface:#fffdf8;--surface2:#f0e8d8;--line:#e2d7bf;--text:#2b2317;--muted:#7d6c52;--acc:#b8860b;--green:#1a8a5c;--red:#c8380e;--sol:#fbbf24;--usd:#0e7490}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 46px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 13px;font-size:11.5px;color:var(--muted)}
+h1{font-size:20px;letter-spacing:.2px;margin-top:8px}
+.sub{color:var(--muted);font-size:12.5px;margin-top:3px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+button.lang{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:7px 15px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted)}
+button.lang.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button.cur{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:7px 15px;font-size:13px;font-weight:700;cursor:pointer;color:var(--acc)}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+nav.tabs label{border:1px solid var(--line);background:var(--surface);border-radius:22px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted)}
+nav.tabs label.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(184,134,11,.25)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;animation:fadeup .5s ease-out both}
+.kpi .l{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kpi .v{font-size:21px;font-weight:800;margin-top:4px;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--muted);margin-top:3px}
+.kpi.gold{border-left:3px solid var(--acc)}.kpi.green{border-left:3px solid var(--green)}.kpi.red{border-left:3px solid var(--red)}.kpi.blue{border-left:3px solid var(--usd)}
+h2{font-size:14.5px;margin:22px 0 10px;color:var(--text)}
+h2 small{font-weight:400;color:var(--muted);font-size:11.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;animation:fadeup .5s ease-out both}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding:8px 4px 0}
+.gwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
+.gv{font-size:10px;font-weight:700;color:var(--text);margin-bottom:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gbars{display:flex;align-items:flex-end;gap:2px;height:150px;width:100%;justify-content:center}
+.b{width:100%;max-width:26px;border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0s);position:relative}
+.b:hover{filter:brightness(1.08)}
+.gx{font-size:9.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes groww{from{width:0}to{width:var(--w)}}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:6px 8px;border-bottom:1.5px solid var(--line);text-align:right}
+th.l{text-align:left}
+td{padding:5.5px 8px;border-bottom:1px solid var(--surface2);text-align:right;font-variant-numeric:tabular-nums}
+td.l{text-align:left}
+tr.grand td{border-top:2px solid var(--acc);font-weight:800;background:var(--surface2)}
+.hbar{display:grid;grid-template-columns:190px 1fr 150px;gap:8px;align-items:center;padding:3.5px 0}
+.hbar .nm{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .track{background:var(--surface2);border-radius:4px;height:17px;overflow:hidden;display:flex}
+.hbar .segk{background:var(--acc);height:100%;animation:groww .9s ease-out both;animation-delay:var(--d,0s)}
+.hbar .segg{background:var(--sol);height:100%;animation:groww .9s ease-out both;animation-delay:var(--d,0s)}
+.hbar .val{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:6px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{border-left:3px solid var(--usd);background:var(--surface);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--text);line-height:1.55;animation:fadeup .5s ease-out both}
+.note.w{border-color:var(--red)}
+footer{margin-top:26px;color:var(--muted);font-size:11px;line-height:1.7}
+b.num{font-variant-numeric:tabular-nums}
+@media(max-width:640px){.hbar{grid-template-columns:110px 1fr 110px}.chart{gap:3px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style></head>
+<body><div class="wrap">
+<header><div><span class="badge">Kazan Palace by Tasigo · Staff Turnover · Kasım 2026 snapshot</span><h1 id="ttl">Personel Turnover — Kazan Otel Grubu</h1><p class="sub" id="sub">Kazan Palace · NEO · Solimeks — kadro, maliyet, işe alım ve kıdem</p></div>
+<div class="ctrl"><button class="cur" id="cbtn" onclick="toggleCur()">₽</button><button class="lang on" id="l-tr" onclick="setLang('tr')">TR</button><button class="lang" id="l-en" onclick="setLang('en')">EN</button><button class="lang" id="l-ru" onclick="setLang('ru')">RU</button></div></header>
+<nav class="tabs" id="tabs"></nav>
+<div id="view"></div>
+<footer>Kaynaklar: Kasım 2026 personel listeleri (ECA STROY / NEO / Solimeks) · İstanbul merkez kadrolu dosyası (işe giriş tarihleri, referans 01.12.2026) · 1C P&L 12 aylık personel gideri · Kur $1 = ₽85 · Paylaşımlı kadro birden fazla şirketin listesinde görünebilir · Hazırlık: 29.12.2026</footer>
+</div>
+<script>
+const D={"years": [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "companies": {"eca": {"hires": {"2018": 4, "2019": 5, "2020": 2, "2021": 3, "2022": 8, "2023": 9, "2024": 20, "2025": 22, "2026": 17}, "tenure": {"<1": 18, "1-2": 22, "2-5": 36, "5+": 14}, "avg": 2.8, "median": 2.3, "n": 90}, "neo": {"hires": {"2018": 0, "2019": 0, "2020": 0, "2021": 2, "2022": 3, "2023": 5, "2024": 8, "2025": 9, "2026": 2}, "tenure": {"<1": 3, "1-2": 8, "2-5": 16, "5+": 2}, "avg": 2.6, "median": 2.7, "n": 29}, "sol": {"hires": {"2018": 0, "2019": 4, "2020": 1, "2021": 1, "2022": 21, "2023": 16, "2024": 11, "2025": 20, "2026": 18}, "tenure": {"<1": 19, "1-2": 19, "2-5": 48, "5+": 6}, "avg": 2.7, "median": 2.7, "n": 92}}, "uniq": {"hires": {"2018": 4, "2019": 9, "2020": 3, "2021": 4, "2022": 29, "2023": 24, "2024": 31, "2025": 45, "2026": 30}, "tenure": {"<1": 32, "1-2": 44, "2-5": 83, "5+": 20}, "avg": 2.8, "median": 2.4, "n": 179}, "kpMonths": [10672761, 9554264, 9456043, 11291975, 9946164, 10144763, 11158110, 10377150, 10196439, 10854409, 10290189, 12803435], "neoMonths": [8294889, 7249028, 7626500, 9782262, 7206231, 7808254, 8868103, 7885437, 6291809, 5819508, 7789503, 10537973], "solMonths": [16677096, 13877636, 16223931, 16309859, 15113914, 14043966, 15503296, 15791638, 14717573, 14457965, 15909779, 19457839], "kpTot": 126745704, "neoTot": 95159496, "solTot": 188084491, "plTot": 409989691, "rev": [75509320, 84421370, 123424431, 88568909, 125764202, 143337245, 100212661, 156441057, 102088855, 113896558, 106282357, 111358895], "plc": [35644746, 30680928, 33306474, 37384096, 32266309, 31996983, 35529510, 34054225, 31205820, 31131883, 33989471, 42799246], "pct": ["%47,2", "%36,3", "%27,0", "%42,2", "%25,7", "%22,3", "%35,5", "%21,8", "%30,6", "%27,3", "%32,0", "%38,4"], "dept": {"eca": [["Engeneering", 15, 13, 2, 2186840], ["Kat Hizmetleri", 24, 11, 13, 2005412], ["Ön Büro", 18, 6, 12, 1729227], ["Kat Hizmetleri (NEO)", 17, 10, 7, 1133741], ["SPA", 9, 7, 2, 1018916], ["Satış & Pazarlama (NEO)", 7, 6, 1, 942369], ["İdari İşler", 5, 5, 0, 906720], ["Satış & Pazarlama", 5, 5, 0, 905920], ["Çamaşırhane", 10, 4, 6, 653326], ["Muhasebe", 5, 5, 0, 589186], ["Ön Büro (NEO)", 5, 4, 1, 525668], ["Sürdürülebilirlik (NEO)", 3, 3, 0, 439771], ["İnsan Kaynakları", 3, 3, 0, 337157], ["Bilgi Teknolojileri", 2, 2, 0, 249700], ["Depo", 3, 3, 0, 111893]], "neo": [["A&G (İdari)", 4, 4, 0, 902968], ["Kat Hizmetleri", 10, 8, 2, 615795], ["S&M", 1, 1, 0, 406009], ["Ön Büro", 2, 2, 0, 374606], ["Engeneering", 2, 2, 0, 285794], ["Muhasebe", 4, 4, 0, 184136], ["Sürdürülebilirlik", 1, 1, 0, 139187], ["Depo", 2, 2, 0, 86297], ["İnsan Kaynakları", 3, 3, 0, 79471]], "sol": [["Mutfak", 32, 27, 5, 4748004], ["F&B", 44, 15, 29, 3402941], ["Stewarding", 17, 9, 8, 1812046], ["Sakura", 15, 12, 3, 1619374], ["Merkez Ofis", 5, 5, 0, 855535], ["Muhasebe", 6, 6, 0, 498283], ["Depo", 5, 4, 1, 358090], ["Bilgi Teknolojileri", 2, 2, 0, 270264], ["Engeneering", 4, 4, 0, 232865], ["İnsan Kaynakları", 3, 3, 0, 99768]]}, "head": {"eca": {"hc": 131, "k": 87, "g": 44, "cost": 13735848, "per": 104854, "bank": 8640539, "prem": 1395194, "tax": 3700115}, "neo": {"hc": 29, "k": 27, "g": 2, "cost": 3074264, "per": 106009, "bank": 1225242, "prem": 1012591, "tax": 836430}, "sol": {"hc": 133, "k": 87, "g": 46, "cost": 13897171, "per": 104490, "bank": 8439490, "prem": 1720626, "tax": 3737054}}};
+const M={tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ru:['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек']};
+const YEARS=D.years;
+const CO=[
+ {id:'cons',name:{tr:'Konsolide',en:'Consolidated',ru:'Консолидировано'},color:'#b8860b'},
+ {id:'eca',name:{tr:'ECA STROY (KP)',en:'ECA STROY (KP)',ru:'ECA STROY (KP)'},color:'#b8860b'},
+ {id:'neo',name:{tr:'NEO',en:'NEO',ru:'NEO'},color:'#1a8a5c'},
+ {id:'sol',name:{tr:'Solimeks',en:'Solimeks',ru:'Solimeks'},color:'#fbbf24'}];
+const DEPTNAME={'Engeneering':{tr:'Mühendislik',en:'Engineering',ru:'Инженерная служба'},'Kat Hizmetleri':{tr:'Kat Hizmetleri',en:'Housekeeping',ru:'Хаускипинг'},'Ön Büro':{tr:'Ön Büro',en:'Front Office',ru:'Служба приёма'},'SPA':{tr:'Spa',en:'Spa',ru:'СПА'},'Satış & Pazarlama':{tr:'Satış & Pazarlama',en:'Sales & Marketing',ru:'Продажи и маркетинг'},'Satış & Pazarlama (NEO)':{tr:'Satış & Pazarlama (NEO)',en:'Sales & Marketing (NEO)',ru:'Продажи и маркетинг (NEO)'},'İdari İşler':{tr:'İdari İşler',en:'Administration',ru:'Администрация'},'Çamaşırhane':{tr:'Çamaşırhane',en:'Laundry',ru:'Прачечная'},'Muhasebe':{tr:'Muhasebe',en:'Accounting',ru:'Бухгалтерия'},'Ön Büro (NEO)':{tr:'Ön Büro (NEO)',en:'Front Office (NEO)',ru:'Служба приёма (NEO)'},'Sürdürülebilirlik (NEO)':{tr:'Sürdürülebilirlik (NEO)',en:'Sustainability (NEO)',ru:'Устойчивое развитие (NEO)'},'İnsan Kaynakları':{tr:'İnsan Kaynakları',en:'Human Resources',ru:'Отдел кадров'},'Bilgi Teknolojileri':{tr:'Bilgi Teknolojileri',en:'IT',ru:'ИТ'},'Depo':{tr:'Depo',en:'Warehouse',ru:'Склад'},'Kat Hizmetleri (NEO)':{tr:'Kat Hizmetleri (NEO)',en:'Housekeeping (NEO)',ru:'Хаускипинг (NEO)'},'A&G (İdari)':{tr:'A&G (İdari)',en:'A&G (Admin)',ru:'A&G (админ.)'},'S&M':{tr:'S&M',en:'S&M',ru:'S&M'},'Sürdürülebilirlik':{tr:'Sürdürülebilirlik',en:'Sustainability',ru:'Устойчивое развитие'},'Mutfak':{tr:'Mutfak',en:'Kitchen',ru:'Кухня'},'F&B':{tr:'F&B',en:'F&B',ru:'F&B'},'Stewarding':{tr:'Stewarding',en:'Stewarding',ru:'Стеардинг'},'Sakura':{tr:'Sakura',en:'Sakura',ru:'Sakura'},'Merkez Ofis':{tr:'Merkez Ofis',en:'Central Office',ru:'Центральный офис'}};
+const T={
+tr:{title:'Personel Turnover — Kazan Otel Grubu',sub:'Kazan Palace · NEO · Solimeks — kadro, maliyet, işe alım ve kıdem',
+ total:'Toplam Kadro',permanent:'Kadrolu',gph:'GPH (Saatli)',novCost:'Kasım 2026 Personel Maliyeti (liste)',plCost:'P&L Kasım 2026',perPerson:'Kişi Başı / Ay',hires26:'2026 İşe Alım (Kadrolu)',tenure:'Kıdem',medianTen:'Medyan Kıdem',avgTen:'Ortalama Kıdem',staffRev:'Personel / Gelir (2026)',target:'2027 hedefi ≤ %28',
+ costDyn:'Personel Maliyeti Dinamikleri — 12 Ay (P&L)',hiresTrend:'Kadrolu İşe Girişleri — Yıllara Göre',tenureDist:'Kıdem Dağılımı — Kadrolu',deptHead:'Departman Kadroları (Kasım 2026)',move:'Personel Hareketleri & Devir',
+ transfer:'2027 personel hareketi: NEO kadrosunun tamamı (29 kişi) ECA çatısı altına devredildi — ödemeler tek şirket üzerinden, vergi dilimi yükseldi; 2027 bütçesi bu artışı içerir.',
+ exitNote:'Devir (çıkış) oranı için çıkış kaydı gerekir: güncel personel listesi “уволен” notlarıyla tamamlanır.',
+ hiresAll:'2026 işe alım: 37 kişi (ECA 17 · NEO 2 · SOL 18) — kadrolu kadronun %18,4’ü',
+ monthly:'Aylık Personel Maliyeti (P&L)',share:'Personel/Gelir %',all:'Konsolide',ofTotal:'içinde payı',year:'yıl',yTotal:'TOPLAM'},
+en:{title:'Staff Turnover — Kazan Hotel Group',sub:'Kazan Palace · NEO · Solimeks — headcount, cost, hiring and tenure',
+ total:'Total Headcount',permanent:'Permanent',gph:'Hourly (GPH)',novCost:'Nov 2026 Staff Cost (payroll)',plCost:'P&L Nov 2026',perPerson:'Cost per Head / Month',hires26:'2026 Hires (permanent)',tenure:'Tenure',medianTen:'Median Tenure',avgTen:'Average Tenure',staffRev:'Staff / Revenue (2026)',target:'2027 target ≤ 28%',
+ costDyn:'Staff Cost Dynamics — 12 Months (P&L)',hiresTrend:'Permanent Hires by Year',tenureDist:'Tenure Distribution — Permanent',deptHead:'Department Headcount (Nov 2026)',move:'Staff Movements & Turnover',
+ transfer:'2027 movement: the entire NEO team (29 people) is being transferred under ECA STROY — single payroll entity, higher tax bracket; the 2027 budget includes this uplift.',
+ exitNote:'Exit-based turnover requires exit records: to be completed with the updated staff list (“уволен” notes).',
+ hiresAll:'2026 hires: 37 people (ECA 17 · NEO 2 · SOL 18) — 18.4% of the permanent headcount',
+ monthly:'Monthly Staff Cost (P&L)',share:'Staff / Revenue %',all:'Consolidated',ofTotal:'share of total',year:'years',yTotal:'TOTAL'},
+ru:{title:'Оборот персонала — Группа отелей Казани',sub:'Kazan Palace · NEO · Solimeks — штат, затраты, найм и стаж',
+ total:'Общая численность',permanent:'В штате',gph:'Почасовые (GPH)',novCost:'Затраты на персонал, ноябрь 2026',plCost:'P&L ноябрь 2026',perPerson:'На 1 чел. / месяц',hires26:'Найм 2026 (в штате)',tenure:'Стаж',medianTen:'Медианный стаж',avgTen:'Средний стаж',staffRev:'Персонал / Выручка (2026)',target:'Цель 2027 ≤ 28%',
+ costDyn:'Динамика затрат на персонал — 12 месяцев (P&L)',hiresTrend:'Найм (в штате) по годам',tenureDist:'Распределение стажа — в штате',deptHead:'Штат по отделам (ноябрь 2026)',move:'Движения персонала и оборот',
+ transfer:'Движение 2027: весь штат NEO (29 чел.) переводится под ECA STROY — единый плательщик, повышенная налоговая ставка; бюджет 2027 учитывает рост.',
+ exitNote:'Для показателя оборота нужны данные об увольнениях: дополняется актуальным списком персонала (заметки «уволен»).',
+ hiresAll:'Найм 2026: 37 чел. (ECA 17 · NEO 2 · SOL 18) — 18,4% штатного состава',
+ monthly:'Ежемесячные затраты (P&L)',share:'Персонал/Выручка %',all:'Консолидировано',ofTotal:'доля от общего',year:'лет',yTotal:'ИТОГО'}};
+let LANG=localStorage.getItem('kp_st_lang')||'tr';if(!T[LANG])LANG='tr';
+let CUR=localStorage.getItem('kp_st_cur')||'rub';if(CUR!=='usd')CUR='rub';
+let TAB=localStorage.getItem('kp_st_tab')||'cons';if(!CO.find(c=>c.id===TAB))TAB='cons';
+const RATE=85;
+const t=k=>T[LANG][k];
+const L=h=>h[LANG]||h.tr;
+const dec=()=>LANG==='en';
+function nd(x){const s=String(Math.round(x));let r='',c=0;for(let i=s.length-1;i>=0;i--){r=s[i]+r;if(++c%3===0&&i>0)r='.'+r}return r}
+function mn(v){if(CUR==='usd'){const m=v/RATE/1e6;return '$'+m.toFixed(2).replace('.',dec()?'.':',')+' mn'}return nd(v)+' ₽'}
+function pct(v,d){const dd=(d===undefined)?1:d;return (LANG==='ru'?v.toFixed(dd).replace('.',',')+'%':'%'+v.toFixed(dd).replace('.',dec()?'.':','))}
+function shortM(v){if(CUR==='usd')return '$'+(v/RATE/1e6).toFixed(1).replace('.',dec()?'.':',');return (v/1e6).toFixed(1).replace('.',dec()?'.':',')+'mn'}
+function toggleCur(){CUR=CUR==='rub'?'usd':'rub';localStorage.setItem('kp_st_cur',CUR);document.getElementById('cbtn').textContent=CUR==='rub'?'₽':'$';render()}
+function setLang(l){LANG=l;localStorage.setItem('kp_st_lang',l);document.querySelectorAll('.lang').forEach(b=>b.classList.remove('on'));document.getElementById('l-'+l).classList.add('on');document.title=t('title');document.getElementById('ttl').textContent=t('title');document.getElementById('sub').textContent=t('sub');render()}
+function setTab(id){TAB=id;localStorage.setItem('kp_st_tab',id);render()}
+function countUp(el,target){const t0=performance.now(),dur=900;function step(ts){const p=Math.min(1,(ts-t0)/dur);const e=1-Math.pow(1-p,3);el.textContent=String(Math.round(target*e));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+function fmtNum(x){const dec_=dec();return Number(x).toFixed(1).replace('.',dec_?'.':',')}
+function bars(series,labels,fmtV,fmtY){
+ const max=Math.max(...series.flatMap(s=>s.v))*1.15;
+ let h='<div class="chart">';
+ labels.forEach((lb,i)=>{
+   let vb='';
+   series.forEach((s,j)=>{const v=s.v[i];const hh=Math.max(2,v/max*148);
+     vb+=`<div class="b" title="${s.label} · ${lb}: ${fmtV(v)}" style="height:${hh.toFixed(1)}px;background:${s.color};--d:${(i*0.04+j*0.02).toFixed(2)}s"></div>`});
+   const tot=series.reduce((a,s)=>a+s.v[i],0);
+   h+=`<div class="gwrap"><div class="gv">${fmtY?fmtY(tot):''}</div><div class="gbars">${vb}</div><span class="gx">${lb}</span></div>`});
+ h+='</div><div class="legend">'+series.map(s=>`<span><i style="background:${s.color}"></i>${s.label}</span>`).join('')+'</div>';
+ return h}
+function hbars(rows,base){const max=Math.max(...rows.map(r=>r.c))||1;
+ return rows.map((r,i)=>{const kw=r.k/Math.max(1,r.c)*100*(r.c/max);
+  return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="segk" style="width:${(r.k/max*100).toFixed(1)}%;--d:${(i*0.05).toFixed(2)}s"></div><div class="segg" style="width:${(r.g/max*100).toFixed(1)}%;--d:${(i*0.05).toFixed(2)}s"></div></div><div class="val"><b class="num">${r.c}</b> ${base?'· '+pct(r.c/base*100):''} · ${mn(r.cost)}</div></div>`}).join('')}
+function hbarT(rows){const tot=rows.reduce((a,x)=>a+x.c,0)||1;
+ return rows.map((r,i)=>{const w=Math.max(1.5,r.c/tot*100);
+ return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="segk" style="width:${w.toFixed(1)}%;--d:${(i*0.06).toFixed(2)}s"></div></div><div class="val"><b class="num">${r.c}</b> · ${pct(r.c/tot*100)}</div></div>`}).join('')}
+function kpi(l,v,s,cls,id){return `<div class="kpi ${cls||''}"><div class="l">${l}</div><div class="v"${id?` id="${id}"`:''}>${v}</div><div class="s">${s||''}</div></div>`}
+function deptRows(cid){return D.dept[cid].map(r=>({nm:DEPTNAME[r[0]]?L(DEPTNAME[r[0]]):r[0],c:r[1],k:r[2],g:r[3],cost:r[4]}))}
+function monthlySeries(ids){const map={eca:D.kpMonths,neo:D.neoMonths,sol:D.solMonths};const col={eca:'#b8860b',neo:'#1a8a5c',sol:'#fbbf24'};const nm={eca:'ECA STROY (KP)',neo:'NEO',sol:'Solimeks'};
+ return ids.map(id=>({label:nm[id],color:col[id],v:map[id]}))}
+function hireSeries(ids){const map={eca:D.companies.eca.hires,neo:D.companies.neo.hires,sol:D.companies.sol.hires};const col={eca:'#b8860b',neo:'#1a8a5c',sol:'#fbbf24'};const nm={eca:'ECA STROY (KP)',neo:'NEO',sol:'Solimeks'};
+ return ids.map(id=>({label:nm[id],color:col[id],v:YEARS.map(y=>map[id][y]||0)}))}
+function view(id){const v=document.getElementById('view');const decF=()=>dec();
+ if(id==='cons'){
+  const stTot=13735848+3074264+13897171;const U=D.uniq;
+  v.innerHTML=
+   `<div class="kgrid">`+
+   kpi(t('total'),`<span id="c1">293</span>`,`${t('permanent')}: 201 · ${t('gph')}: 92`,'gold','c1')+
+   kpi(t('novCost'),mn(stTot),`${t('plCost')}: ${mn(33989471)}`)+
+   kpi(t('perPerson'),mn(Math.round(stTot/293)),'','green')+
+   kpi(t('hires26'),'37','ECA 17 · NEO 2 · SOL 18','blue')+
+   kpi(t('medianTen'),fmtNum(U.median)+' '+t('year'),`${t('avgTen')}: ${fmtNum(U.avg)} ${t('year')}`,'gold')+
+   kpi(t('staffRev'),pct(30.8),t('target'),'red')+
+   `</div>`+
+   `<h2>${t('costDyn')} <small>₽ / MSK</small></h2><div class="card">${bars(monthlySeries(['eca','neo','sol']),M[LANG],mn,shortM)}`+
+   `<div style="overflow-x:auto;margin-top:12px"><table><tr><th class="l">${LANG==='ru'?'Месяц':'Ay / Month'}</th><th>ECA (KP)</th><th>NEO</th><th>SOL</th><th>${t('yTotal')}</th><th>${t('share')}</th></tr>`+
+   M[LANG].map((m,i)=>`<tr><td class="l">${m}</td><td>${mn(D.kpMonths[i])}</td><td>${mn(D.neoMonths[i])}</td><td>${mn(D.solMonths[i])}</td><td><b>${mn(D.plc[i])}</b></td><td>${pct(parseFloat(String(D.pct[i]).replace('%','').replace(',','.')))}</td></tr>`).join('')+
+   `<tr class="grand"><td class="l">${t('yTotal')}</td><td>${mn(D.kpTot)}</td><td>${mn(D.neoTot)}</td><td>${mn(D.solTot)}</td><td>${mn(D.plTot)}</td><td>${pct(30.8)}</td></tr></table></div></div>`+
+   `<h2>${t('hiresTrend')} <small>2018–2026</small></h2><div class="card">${bars(hireSeries(['eca','neo','sol']),YEARS.map(String),v=>String(v),v=>String(Math.round(v)))}<div class="note" style="margin-top:10px">${t('hiresAll')}</div></div>`+
+   `<h2>${t('tenureDist')}</h2><div class="card">${hbarT([{nm:t('tenure')+' <1',c:U.tenure['<1']},{nm:'1–2 '+t('year'),c:U.tenure['1-2']},{nm:'2–5',c:U.tenure['2-5']},{nm:'5+',c:U.tenure['5+']}])}<div class="legend"><span>${t('medianTen')}: <b class="num">${fmtNum(U.median)}</b> ${t('year')}</span><span>${t('avgTen')}: <b class="num">${fmtNum(U.avg)}</b> ${t('year')}</span></div></div>`+
+   `<h2>${t('deptHead')}</h2><div class="card">${hbars([...deptRows('eca'),...deptRows('neo'),...deptRows('sol')].sort((a,b)=>b.cost-a.cost),293)}</div>`+
+   `<h2>${t('move')}</h2><div class="note">${t('transfer')}</div><div class="note w" style="margin-top:8px">${t('exitNote')}</div>`;
+  countUp(document.getElementById('c1'),293);
+ } else {
+  const h=D.head[id];const mm={eca:D.kpMonths,neo:D.neoMonths,sol:D.solMonths}[id];const tot12={eca:D.kpTot,neo:D.neoTot,sol:D.solTot}[id];
+  const c=D.companies[id];const cn=CO.find(x=>x.id===id).name;
+  v.innerHTML=
+   `<div class="kgrid">`+
+   kpi(t('total'),h.hc,`${t('permanent')}: ${h.k} · ${t('gph')}: ${h.g}`,'gold')+
+   kpi(t('novCost'),mn(h.cost),`${t('plCost')}: ${mn(mm[10])}`)+
+   kpi(t('perPerson'),mn(h.per),'','green')+
+   kpi(t('hires26'),c.hires[2026],`${pct(c.hires[2026]/h.k*100)} ${t('permanent')}`,'blue')+
+   kpi(t('medianTen'),fmtNum(c.median)+' '+t('year'),`${t('avgTen')}: ${fmtNum(c.avg)} ${t('year')}`)+
+   `</div>`+
+   `<h2>${t('monthly')} <small>${L(cn)}</small></h2><div class="card">${bars(monthlySeries([id]),M[LANG],mn,shortM)}<div class="legend"><span>${t('yTotal')}: <b class="num">${mn(tot12)}</b></span></div></div>`+
+   `<h2>${t('deptHead')}</h2><div class="card">${hbars(deptRows(id).sort((a,b)=>b.c-a.c),h.hc)}</div>`+
+   `<h2>${t('tenureDist')}</h2><div class="card">${hbarT([{nm:t('tenure')+' <1',c:c.tenure['<1']},{nm:'1–2 '+t('year'),c:c.tenure['1-2']},{nm:'2–5',c:c.tenure['2-5']},{nm:'5+',c:c.tenure['5+']}])}<div class="legend"><span>${t('medianTen')}: <b class="num">${fmtNum(c.median)}</b> ${t('year')}</span><span>${t('avgTen')}: <b class="num">${fmtNum(c.avg)}</b> ${t('year')}</span></div></div>`+
+   `<h2>${t('hiresTrend')} <small>2018–2026</small></h2><div class="card">${bars(hireSeries([id]),YEARS.map(String),v=>String(v),v=>String(Math.round(v)))}</div>`+
+   (id==='neo'?`<h2>${t('move')}</h2><div class="note">${t('transfer')}</div>`:'');
+ }}
+function render(){
+ document.getElementById('tabs').innerHTML=CO.map(c=>`<label class="${TAB===c.id?'on':''}" onclick="setTab('${c.id}')">${L(c.name)}</label>`).join('');
+ view(TAB);
+}
+(function(){const hs=Object.fromEntries((location.hash||'').replace(/^#/,'').split('&').filter(Boolean).map(x=>x.split('=')));if(hs.lang&&T[hs.lang])LANG=hs.lang;if(hs.tab&&CO.find(c=>c.id===hs.tab))TAB=hs.tab;if(hs.cur==='usd'||hs.cur==='rub')CUR=hs.cur;})();
+function syncBtns(){document.getElementById('cbtn').textContent=CUR==='rub'?'₽':'$';['tr','en','ru'].forEach(l=>document.getElementById('l-'+l).classList.toggle('on',LANG===l));document.title=T[LANG].title;document.getElementById('ttl').textContent=T[LANG].title;document.getElementById('sub').textContent=T[LANG].sub;}
+syncBtns();
+render();
+</script></body></html>
