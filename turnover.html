@@ -35,7 +35,7 @@ h2 small{font-weight:400;color:var(--muted);font-size:11.5px}
 .gx{font-size:9.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes groww{from{width:0}to{width:var(--w)}}
+@keyframes groww{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:6px 8px;border-bottom:1.5px solid var(--line);text-align:right}
 th.l{text-align:left}
@@ -44,9 +44,10 @@ td.l{text-align:left}
 tr.grand td{border-top:2px solid var(--acc);font-weight:800;background:var(--surface2)}
 .hbar{display:grid;grid-template-columns:190px 1fr 150px;gap:8px;align-items:center;padding:3.5px 0}
 .hbar .nm{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbar .track{background:var(--surface2);border-radius:4px;height:17px;overflow:hidden;display:flex}
-.hbar .segk{background:var(--acc);height:100%;animation:groww .9s ease-out both;animation-delay:var(--d,0s)}
-.hbar .segg{background:var(--sol);height:100%;animation:groww .9s ease-out both;animation-delay:var(--d,0s)}
+.hbar .track{background:var(--surface2);border-radius:4px;height:17px;position:relative}
+.hbar .bar{display:flex;height:100%;border-radius:4px;position:relative;animation:groww .9s ease-out both;animation-delay:var(--d,0s);transform-origin:left}
+.hbar .segk{background:var(--acc);height:100%}
+.hbar .segg{background:var(--sol);height:100%}
 .hbar .val{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:6px 2px 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -58,8 +59,9 @@ tr.grand td{border-top:2px solid var(--acc);font-weight:800;background:var(--sur
 .tracks{display:flex;flex-direction:column;gap:2px}
 .trow .track{background:var(--surface2);border-radius:4px;height:13px;position:relative}
 .trow .seg{height:100%;border-radius:4px 3px 3px 4px;animation:groww .9s ease-out both;animation-delay:var(--d,0s);position:relative;min-width:7px}
-.trow .pin{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;opacity:0;animation:fadeup .4s ease-out .8s both}
-.trow .seg.pinout .pin{right:auto;left:calc(100% + 5px);color:var(--text)}
+.trow .seg{transform-origin:left}
+.pin{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;opacity:0;animation:fadeup .4s ease-out .8s both}
+.pinout .pin{right:auto;left:calc(100% + 5px);color:var(--text);opacity:1;animation:fadeup .4s ease-out .5s both}
 @media(max-width:640px){.trow{grid-template-columns:104px 1fr 84px}}
 footer{margin-top:26px;color:var(--muted);font-size:11px;line-height:1.7}
 b.num{font-variant-numeric:tabular-nums}
@@ -137,11 +139,12 @@ function bars(series,labels,fmtV,fmtY){
  h+='</div><div class="legend">'+series.map(s=>`<span><i style="background:${s.color}"></i>${s.label}</span>`).join('')+'</div>';
  return h}
 function hbars(rows,base){const max=Math.max(...rows.map(r=>r.c))||1;
- return rows.map((r,i)=>{const kw=r.k/Math.max(1,r.c)*100*(r.c/max);
-  return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="segk" style="width:${(r.k/max*100).toFixed(1)}%;--d:${(i*0.05).toFixed(2)}s"></div><div class="segg" style="width:${(r.g/max*100).toFixed(1)}%;--d:${(i*0.05).toFixed(2)}s"></div></div><div class="val"><b class="num">${r.c}</b> ${base?'· '+pct(r.c/base*100):''} · ${mn(r.cost)}</div></div>`}).join('')}
+ return rows.map((r,i)=>{const W=r.c/max*100;const pc=base?pct(r.c/base*100):'';
+  const pinCls=W>=26?'':' pinout';
+  return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="bar${pinCls}" style="width:${W.toFixed(1)}%;--d:${(i*0.05).toFixed(2)}s" title="${r.nm}: ${r.c} · ${pc} · ${mn(r.cost)}"><div class="segk" style="width:${(r.k/Math.max(1,r.c)*100).toFixed(1)}%"></div><div class="segg" style="width:${(r.g/Math.max(1,r.c)*100).toFixed(1)}%"></div><span class="pin" style="color:#2b2317">${pc}</span></div></div><div class="val"><b class="num">${r.c}</b> · ${mn(r.cost)}</div></div>`}).join('')}
 function hbarT(rows){const tot=rows.reduce((a,x)=>a+x.c,0)||1;
- return rows.map((r,i)=>{const w=Math.max(1.5,r.c/tot*100);
- return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="segk" style="width:${w.toFixed(1)}%;--d:${(i*0.06).toFixed(2)}s"></div></div><div class="val"><b class="num">${r.c}</b> · ${pct(r.c/tot*100)}</div></div>`}).join('')}
+ return rows.map((r,i)=>{const w=Math.max(1.5,r.c/tot*100);const pc=pct(r.c/tot*100);
+ return `<div class="hbar"><div class="nm">${r.nm}</div><div class="track"><div class="bar${w>=26?'':' pinout'}" style="width:${w.toFixed(1)}%;--d:${(i*0.06).toFixed(2)}s" title="${r.nm}: ${r.c} · ${pc}"><div class="segk" style="width:100%"></div><span class="pin" style="color:#2b2317">${pc}</span></div></div><div class="val"><b class="num">${r.c}</b></div></div>`}).join('')}
 function kpi(l,v,s,cls,id){return `<div class="kpi ${cls||''}"><div class="l">${l}</div><div class="v"${id?` id="${id}"`:''}>${v}</div><div class="s">${s||''}</div></div>`}
 function deptRows(cid){
  if(cid!=='cons'){const m={};const order=[];
